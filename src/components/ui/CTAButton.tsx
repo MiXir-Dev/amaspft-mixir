@@ -38,10 +38,15 @@ export function CTAButton({
   "aria-label": ariaLabel,
 }: Props) {
   const cls = cn(base, styles[variant], className);
+
   if (to) {
+    const opensApplicationInNewTab = to === AppRoute.MENTORSHIP_APPLY;
+
     return (
       <Link
         to={to}
+        target={opensApplicationInNewTab ? "_blank" : undefined}
+        rel={opensApplicationInNewTab ? "noopener noreferrer" : undefined}
         className={cls}
         onClick={onClick}
         aria-label={ariaLabel}
