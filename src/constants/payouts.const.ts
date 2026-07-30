@@ -1,5 +1,5 @@
-import type { Payout } from "@/types/payout"
-import payout000 from "@/assets/payouts/00_live.webp";;
+import type { Payout } from "@/types/payout";
+import payout000 from "@/assets/payouts/00_live.webp";
 import payout001 from "@/assets/payouts/01_live.webp";
 import payout002 from "@/assets/payouts/02_prop.webp";
 import payout003 from "@/assets/payouts/03_prop.webp";
@@ -15,9 +15,10 @@ import payout012 from "@/assets/payouts/12_live.webp";
 import payout013 from "@/assets/payouts/13_live.webp";
 import payout014 from "@/assets/payouts/14_live.webp";
 import payout015 from "@/assets/payouts/15_live.webp";
+import payout016 from "@/assets/payouts/16_live.webp";
 
 export const PAYOUTS: Payout[] = [
-    {
+  {
     id: "payout-000",
     amount: "$3,908",
     imageSrc: payout000,
@@ -106,19 +107,26 @@ export const PAYOUTS: Payout[] = [
     imageSrc: payout013,
     alt: "AmasPFT Live screenshot showing a $1,125 withdrawal",
     live: true,
-  },  
+  },
   {
     id: "payout-014",
     amount: "$1,460",
     imageSrc: payout014,
     alt: "AmasPFT Live screenshot showing a $1,460 withdrawal",
     live: true,
-  },  
+  },
   {
     id: "payout-015",
     amount: "$1,035",
     imageSrc: payout015,
     alt: "AmasPFT Live screenshot showing a $1,035 withdrawal",
+    live: true,
+  },
+  {
+    id: "payout-016",
+    amount: "$2,500",
+    imageSrc: payout016,
+    alt: "AmasPFT Live payout certificate showing a $2,500 withdrawal",
     live: true,
   },
 ];
