@@ -23,6 +23,8 @@ export function ProofCard({
   className,
   aspect = "portrait",
 }: Props) {
+  const stableImageSrc = imageSrc.replace(/\?t=\d+$/, "");
+
   return (
     <div
       className={cn(
@@ -32,7 +34,7 @@ export function ProofCard({
       )}
     >
       <img
-        src={imageSrc}
+        src={stableImageSrc}
         alt={alt}
         loading="lazy"
         decoding="async"
