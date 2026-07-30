@@ -3,7 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import { cn } from "@/lib/utils";
 
-const Lightbox = lazy(() => import("yet-another-react-lightbox"));
+const Lightbox = lazy(() => import("@/components/ui/DeferredLightbox"));
 
 type InteractiveMediaRailProps<T> = {
   items: T[];
@@ -13,6 +13,7 @@ type InteractiveMediaRailProps<T> = {
   getImageSrc: (item: T) => string;
   getImageAlt: (item: T) => string;
   renderItem: (item: T, index: number) => React.ReactNode;
+  renderViewerFooter?: (item: T) => React.ReactNode;
 };
 
 export function InteractiveMediaRail<T>({
@@ -22,6 +23,7 @@ export function InteractiveMediaRail<T>({
   getImageSrc,
   getImageAlt,
   renderItem,
+  renderViewerFooter,
 }: InteractiveMediaRailProps<T>) {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
@@ -35,6 +37,7 @@ export function InteractiveMediaRail<T>({
       AutoScroll({
         speed,
         startDelay: 400,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnFocusIn: true,
       }),
@@ -43,7 +46,23 @@ export function InteractiveMediaRail<T>({
 
   useEffect(() => {
     if (!emblaApi) return;
-    emblaApi.plugins().autoScroll?.play();
+
+    const autoScroll = emblaApi.plugins().autoScroll;
+    const viewport = emblaApi.rootNode();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) autoScroll?.play();
+        else autoScroll?.stop();
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    observer.observe(viewport);
+
+    return () => {
+      observer.disconnect();
+      autoScroll?.stop();
+    };
   }, [emblaApi]);
 
   const slides = useMemo(
@@ -92,6 +111,25 @@ export function InteractiveMediaRail<T>({
             index={lightboxIndex}
             slides={slides}
             controller={{ closeOnBackdropClick: true }}
+            render={
+              renderViewerFooter
+                ? {
+                    slideFooter: ({ slide }) => {
+                      const itemIndex = slides.findIndex(
+                        ({ src }) => src === slide.src,
+                      );
+
+                      if (itemIndex < 0) return null;
+
+                      return (
+                        <footer className="absolute inset-x-0 bottom-0 z-10 flex w-full flex-col gap-2 border-t border-white/10 bg-black/85 px-5 py-4 text-left backdrop-blur-sm">
+                          {renderViewerFooter(items[itemIndex])}
+                        </footer>
+                      );
+                    },
+                  }
+                : undefined
+            }
           />
         </Suspense>
       )}

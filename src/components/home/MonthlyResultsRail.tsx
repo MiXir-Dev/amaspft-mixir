@@ -16,12 +16,17 @@ export function MonthlyResultsRail() {
         itemClassName="w-[280px] sm:w-[360px] lg:w-[420px]"
         getImageSrc={(r) => r.imageSrc}
         getImageAlt={(r) => r.alt}
+        renderViewerFooter={(r) => (
+          <>
+            <p className="text-lg font-semibold text-mint">{r.netResult} PnL</p>
+            <p className="text-sm text-white">{r.month}</p>
+            <p className="text-sm text-white/70">{r.record}</p>
+          </>
+        )}
         renderItem={(r) => (
           <ProofCard
             imageSrc={r.imageSrc}
             alt={r.alt}
-            topLeft={r.month}
-            topLeftClassName="font-semibold text-black"
             bottomLeft={r.netResult}
             bottomRight={r.record}
             aspect="landscape"

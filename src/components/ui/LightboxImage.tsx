@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const Lightbox = lazy(() => import("yet-another-react-lightbox"));
+const Lightbox = lazy(() => import("@/components/ui/DeferredLightbox"));
 
 type LightboxImageProps = {
   src: string;

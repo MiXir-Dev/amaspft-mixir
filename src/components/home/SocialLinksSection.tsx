@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/constants/app.const";
+import { SOCIAL_LINKS } from "@/constants/social-links.const";
 
 export function SocialLinksSection() {
   const getAriaLabel = (label: string) => {

@@ -1,13 +1,3 @@
-import {
-  FaDiscord,
-  FaInstagram,
-  FaTiktok,
-  FaXTwitter,
-  FaYoutube,
-} from "react-icons/fa6";
-import { WhopIcon } from "@/components/icons/WhopIcon";
-import type { SocialLink } from "@/types/social";
-
 export type MentorshipContactChannel = "Instagram" | "X";
 
 export const SITE_URL = "https://amaspft.com";
@@ -45,16 +35,14 @@ export const AMASPFT_ENTITY_ID = `${SITE_URL}/#amaspft`;
 export const POCKETS_FULL_TRADING_ENTITY_ID = `${SITE_URL}/#pockets-full-trading`;
 export const WEBSITE_ENTITY_ID = `${SITE_URL}/#website`;
 
-export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X", href: X_URL, icon: FaXTwitter },
-  { label: "Instagram", href: INSTAGRAM_URL, icon: FaInstagram },
-  { label: "YouTube", href: YOUTUBE_URL, icon: FaYoutube },
-  { label: "TikTok", href: TIKTOK_URL, icon: FaTiktok },
-  { label: "Discord", href: DISCORD_URL, icon: FaDiscord },
-  { label: "Whop", href: WHOP_URL, icon: WhopIcon },
+export const SAME_AS_LINKS = [
+  X_URL,
+  INSTAGRAM_URL,
+  YOUTUBE_URL,
+  TIKTOK_URL,
+  DISCORD_URL,
+  WHOP_URL,
 ];
-
-export const SAME_AS_LINKS = SOCIAL_LINKS.map((link) => link.href);
 
 export const MENTORSHIP_SUCCESS_CONTACTS: Record<
   MentorshipContactChannel,

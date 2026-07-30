@@ -28,9 +28,7 @@ export function isAnalyticsEnabled() {
 }
 
 export function initAnalytics() {
-  if (!isAnalyticsEnabled() || analyticsBootstrapped) {
-    return;
-  }
+  if (!isAnalyticsEnabled() || analyticsBootstrapped) return;
 
   window.dataLayer = window.dataLayer || [];
   if (window.gtag) {
@@ -52,32 +50,8 @@ export function initAnalytics() {
   }
 }
 
-export function getAnalyticsHeadScripts() {
-  if (!GA_MEASUREMENT_ID) {
-    return [];
-  }
-
-  return [
-    {
-      id: GA_SCRIPT_ID,
-      async: true,
-      src: `${GA_SCRIPT_SOURCE}?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`,
-    },
-    {
-      children: [
-        "window.dataLayer = window.dataLayer || [];",
-        "function gtag(){dataLayer.push(arguments);}",
-        "gtag('js', new Date());",
-        `gtag('config', '${GA_MEASUREMENT_ID}', { send_page_view: false });`,
-      ].join("\n"),
-    },
-  ];
-}
-
 export function trackPageView(path = getPagePath()) {
-  if (!isAnalyticsEnabled() || !window.gtag || lastTrackedPath === path) {
-    return;
-  }
+  if (!isAnalyticsEnabled() || !window.gtag || lastTrackedPath === path) return;
 
   lastTrackedPath = path;
   window.gtag("event", "page_view", {
