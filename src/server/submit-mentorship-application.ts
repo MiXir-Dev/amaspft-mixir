@@ -63,35 +63,35 @@ async function sendToTelegram(data: MentorshipApplicationData) {
 }
 
 async function sendToGoHighLevel(data: MentorshipApplicationData) {
-  const webhookUrl = process.env.GHL_INBOUND_WEBHOOK_URL;
+  const webhookUrl = process.env.GHL_INBOUND_WEBHOOK_URL?.trim();
 
-  if (!webhookUrl) {
-    throw new Error("GHL_INBOUND_WEBHOOK_URL is missing.");
-  }
+  if (!webhookUrl) throw new Error("GHL_INBOUND_WEBHOOK_URL is not configured.");
+
+  const payload = {
+    trader_name: data.fullName,
+    trader_phone: data.phone,
+    trader_email: data.email,
+    trader_stage: TRADER_STAGE_LABELS[data.traderStage],
+    trading_challenge: TRADING_CHALLENGE_LABELS[data.tradingChallenge],
+    main_goal: data.goal90Days,
+    what_can_you_invest: INVESTMENT_BUDGET_LABELS[data.investmentBudget],
+    submitted_at: new Date().toISOString(),
+  };
 
   const response = await fetch(webhookUrl, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      full_name: data.fullName,
-      phone: data.phone,
-      email: data.email,
-      trader_stage: TRADER_STAGE_LABELS[data.traderStage],
-      trading_challenge: TRADING_CHALLENGE_LABELS[data.tradingChallenge],
-      goal_90_days: data.goal90Days,
-      investment_budget: INVESTMENT_BUDGET_LABELS[data.investmentBudget],
-      source: "AmasPFT mentorship website",
-      page_url: data.pageUrl ?? "",
-      utm_source: data.utmSource ?? "",
-      utm_medium: data.utmMedium ?? "",
-      utm_campaign: data.utmCampaign ?? "",
-      utm_content: data.utmContent ?? "",
-      submitted_at: new Date().toISOString(),
-    }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
-    throw new Error(`GoHighLevel returned ${response.status}.`);
+    const responseBody = await response.text();
+
+    throw new Error(
+      `GoHighLevel webhook failed with status ${response.status}: ${responseBody}`,
+    );
   }
 }
 
@@ -103,13 +103,8 @@ export const submitMentorshipApplication = createServerFn({ method: "POST" })
       sendToGoHighLevel(data),
     ]);
 
-    if (telegramResult.status === "rejected") {
-      console.error("Telegram delivery failed:", telegramResult.reason);
-    }
-
-    if (goHighLevelResult.status === "rejected") {
-      console.error("GoHighLevel delivery failed:", goHighLevelResult.reason);
-    }
+    if (telegramResult.status === "rejected") console.error("Telegram delivery failed:", telegramResult.reason);
+    if (goHighLevelResult.status === "rejected") console.error("GoHighLevel delivery failed:", goHighLevelResult.reason);
 
     if (
       telegramResult.status === "rejected" &&
