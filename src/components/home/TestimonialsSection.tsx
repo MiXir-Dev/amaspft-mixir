@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { InteractiveMediaRail } from "@/components/ui/InteractiveMediaRail";
 import { TESTIMONIALS } from "@/constants/testimonials.const";
 import { WHOP_RATING, WHOP_REVIEW_COUNT } from "@/constants/app.const";
+import { useInitializedShuffle } from "@/hooks/use-initialized-shuffle";
 
 const clamp = (value: number, min: number, max: number) => {
   return Math.min(Math.max(value, min), max);
@@ -181,6 +182,8 @@ function RatingCard() {
 }
 
 export function TestimonialsSection() {
+  const testimonials = useInitializedShuffle(TESTIMONIALS);
+
   return (
     <Section
       id="reviews"
@@ -190,7 +193,7 @@ export function TestimonialsSection() {
       <RatingCard />
 
       <InteractiveMediaRail
-        items={TESTIMONIALS}
+        items={testimonials}
         speed={0.9}
         itemClassName="w-[280px] sm:w-[360px] lg:w-[420px]"
         getImageSrc={(t) => t.imageSrc}

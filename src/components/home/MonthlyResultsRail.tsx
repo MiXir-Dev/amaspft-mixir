@@ -21,6 +21,7 @@ export function MonthlyResultsRail() {
             imageSrc={r.imageSrc}
             alt={r.alt}
             topLeft={r.month}
+            topLeftClassName="font-semibold text-black"
             bottomLeft={r.netResult}
             bottomRight={r.record}
             aspect="landscape"

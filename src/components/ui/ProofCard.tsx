@@ -5,6 +5,7 @@ type Props = {
   alt: string;
   bottomLeft?: string;
   topLeft?: string;
+  topLeftClassName?: string;
   topRight?: string;
   bottomRight?: string;
   className?: string;
@@ -16,6 +17,7 @@ export function ProofCard({
   alt,
   bottomLeft,
   topLeft,
+  topLeftClassName,
   topRight,
   bottomRight,
   className,
@@ -39,7 +41,12 @@ export function ProofCard({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
       {topLeft && (
-        <span className="absolute top-4 left-4 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+        <span
+          className={cn(
+            "absolute top-4 left-4 text-xs uppercase tracking-[0.15em] text-muted-foreground",
+            topLeftClassName,
+          )}
+        >
           {topLeft}
         </span>
       )}
