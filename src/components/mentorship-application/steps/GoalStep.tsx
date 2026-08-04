@@ -48,6 +48,10 @@ export function GoalStep({
           id="goal-requirements"
           className="mt-2 flex min-h-5 items-center justify-between gap-4"
         >
+          <span className="shrink-0 text-xs text-foreground/50">
+            {value.length}/240
+          </span>
+
           {value.trim().length < 20 ? (
             <span
               ref={requirementRef}
@@ -57,11 +61,14 @@ export function GoalStep({
               Minimum 20 characters
             </span>
           ) : (
-            <span aria-hidden="true" />
+            <button
+              type="button"
+              onClick={onGoForward}
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-mint px-5 text-sm font-medium text-primary-foreground transition hover:bg-mint-hover"
+            >
+              Enter
+            </button>
           )}
-          <span className="shrink-0 text-xs text-foreground/50">
-            {value.length}/240
-          </span>
         </div>
       </div>
     </div>

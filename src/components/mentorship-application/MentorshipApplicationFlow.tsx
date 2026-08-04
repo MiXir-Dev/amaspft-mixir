@@ -64,6 +64,7 @@ export function MentorshipApplicationFlow() {
   const goal90Days = watch("goal90Days");
   const investmentBudget = watch("investmentBudget");
   const fullName = watch("fullName");
+  const phone = watch("phone");
   const email = watch("email");
 
   const currentStepComplete =
@@ -429,6 +430,7 @@ export function MentorshipApplicationFlow() {
         active={applicationSubmitted}
         fullName={fullName}
         email={email}
+        phone={phone}
       />
     </>
   );

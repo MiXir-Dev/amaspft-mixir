@@ -11,7 +11,7 @@ const HIGHLEVEL_EMBED_SCRIPT_URL = "https://link.msgsndr.com/js/form_embed.js";
 const LOAD_TIMEOUT_MS = 20_000;
 const PREFILL_DELAY_MS = 500;
 
-function getBookingUrl(fullName = "", email = "") {
+function getBookingUrl(fullName = "", email = "", phone = "") {
   const url = new URL(HIGHLEVEL_BOOKING_URL);
 
   if (fullName && email) {
@@ -20,11 +20,14 @@ function getBookingUrl(fullName = "", email = "") {
     const lastName = parts.slice(1).join(" ");
 
     url.searchParams.set("name", fullName);
+    url.searchParams.set("full_name", fullName);
     url.searchParams.set("first_name", firstName);
     url.searchParams.set("email", email);
 
     if (lastName) url.searchParams.set("last_name", lastName);
   }
+
+  if (phone) url.searchParams.set("phone", phone);
 
   url.searchParams.set("utm_source", "amaspft_mentorship_application");
   url.searchParams.set("utm_medium", "website");
@@ -37,10 +40,12 @@ export function CalendlyBooking({
   active,
   fullName,
   email,
+  phone,
 }: {
   active: boolean;
   fullName: string;
   email: string;
+  phone: string;
 }) {
   const [bookingUrl, setBookingUrl] = useState(() => getBookingUrl());
   const [loadAttempt, setLoadAttempt] = useState(0);
@@ -63,25 +68,37 @@ export function CalendlyBooking({
   useEffect(() => {
     const normalizedName = fullName.trim();
     const normalizedEmail = email.trim();
+    const normalizedPhone = phone.trim();
 
     if (
-      active ||
       normalizedName.length < 2 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
+      normalizedPhone.replace(/\D/g, "").length < 7
     ) {
       return;
     }
 
-    const nextBookingUrl = getBookingUrl(normalizedName, normalizedEmail);
+    const nextBookingUrl = getBookingUrl(
+      normalizedName,
+      normalizedEmail,
+      normalizedPhone,
+    );
 
     if (nextBookingUrl === bookingUrl) return;
+
+    if (active) {
+      setStatus("loading");
+      setBookingUrl(nextBookingUrl);
+      return;
+    }
+
     const timeout = window.setTimeout(() => {
       setStatus("loading");
       setBookingUrl(nextBookingUrl);
     }, PREFILL_DELAY_MS);
 
     return () => window.clearTimeout(timeout);
-  }, [active, bookingUrl, email, fullName]);
+  }, [active, bookingUrl, email, fullName, phone]);
 
   useEffect(() => {
     if (status !== "loading") return;
@@ -101,12 +118,12 @@ export function CalendlyBooking({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-white",
+        "relative rounded-2xl bg-background",
         status !== "ready" && "min-h-[clamp(28rem,70svh,44rem)]",
       )}
     >
       {status === "loading" && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white text-sm text-black/60">
+        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-background text-sm text-foreground/60">
           <LoaderCircle
             className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none"
             aria-hidden="true"
@@ -117,11 +134,11 @@ export function CalendlyBooking({
 
       {status === "error" && (
         <div
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white px-6 text-center text-black"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-2xl bg-background px-6 text-center text-foreground"
           role="alert"
         >
           <p className="text-base font-medium">The calendar didn’t load.</p>
-          <p className="mt-2 max-w-sm text-sm text-black/60">
+          <p className="mt-2 max-w-sm text-sm text-foreground/60">
             Check your connection and try again, or open the booking page
             directly.
           </p>
@@ -129,16 +146,16 @@ export function CalendlyBooking({
             <button
               type="button"
               onClick={retry}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-background px-5 text-sm font-medium text-foreground"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-mint px-5 text-sm font-medium text-primary-foreground transition hover:bg-mint-hover"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Try again
             </button>
             <a
-              href={HIGHLEVEL_BOOKING_URL}
+              href={bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-5 text-sm font-medium"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-5 text-sm font-medium transition hover:bg-surface-3"
             >
               Open calendar
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -156,14 +173,7 @@ export function CalendlyBooking({
         scrolling="no"
         onLoad={() => setStatus("ready")}
         onError={() => setStatus("error")}
-        className="m-0 block h-[clamp(700px,90svh,780px)] w-full border-0 bg-white p-0 sm:h-[clamp(720px,85svh,850px)] lg:h-[700px]"
-        style={{
-          width: "100%",
-          border: "0",
-          margin: "0",
-          padding: "0",
-          display: "block",
-        }}
+        className="block min-h-[900px] w-full rounded-2xl border-0 bg-background sm:min-h-[800px]"
         allow="payment"
       />
     </div>

@@ -6,10 +6,12 @@ export function ApplicationBookingView({
   active,
   fullName,
   email,
+  phone,
 }: {
   active: boolean;
   fullName: string;
   email: string;
+  phone: string;
 }) {
   return (
     <main
@@ -51,11 +53,12 @@ export function ApplicationBookingView({
           </p>
 
           <div className="relative mt-7">
-            <div className="rounded-2xl shadow-2xl shadow-black/30">
+            <div className="rounded-2xl bg-background">
               <CalendlyBooking
                 active={active}
                 fullName={fullName}
                 email={email}
+                phone={phone}
               />
             </div>
           </div>

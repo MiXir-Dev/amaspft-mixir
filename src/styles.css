@@ -96,9 +96,30 @@
 
   html {
     color-scheme: dark;
+    scrollbar-color: color-mix(in oklab, var(--mint) 42%, var(--surface-2))
+      var(--background);
+    scrollbar-width: thin;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
+  }
+
+  html::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--mint) 42%, var(--surface-2));
+    border-radius: 999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--mint) 65%, var(--surface-2));
   }
 
   @media (min-width: 768px) {
