@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ExternalLink, LoaderCircle, RefreshCw } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -9,7 +9,12 @@ export const HIGHLEVEL_BOOKING_URL =
 const HIGHLEVEL_EMBED_SCRIPT_ID = "highlevel-booking-embed-script";
 const HIGHLEVEL_EMBED_SCRIPT_URL = "https://link.msgsndr.com/js/form_embed.js";
 const LOAD_TIMEOUT_MS = 20_000;
-const PREFILL_DELAY_MS = 500;
+
+type HighLevelIframe = HTMLIFrameElement & {
+  iFrameResizer?: {
+    resize: () => void;
+  };
+};
 
 function getBookingUrl(fullName = "", email = "", phone = "") {
   const url = new URL(HIGHLEVEL_BOOKING_URL);
@@ -37,68 +42,70 @@ function getBookingUrl(fullName = "", email = "", phone = "") {
 }
 
 export function CalendlyBooking({
-  active,
   fullName,
   email,
   phone,
 }: {
-  active: boolean;
   fullName: string;
   email: string;
   phone: string;
 }) {
-  const [bookingUrl, setBookingUrl] = useState(() => getBookingUrl());
+  const [bookingUrl] = useState(() =>
+    getBookingUrl(fullName.trim(), email.trim(), phone.trim()),
+  );
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
+  const iframeRef = useRef<HighLevelIframe>(null);
+
+  const requestIframeResize = useCallback(() => {
+    iframeRef.current?.iFrameResizer?.resize();
+  }, []);
 
   useEffect(() => {
-    if (document.getElementById(HIGHLEVEL_EMBED_SCRIPT_ID)) return;
+    const existingScript = document.getElementById(HIGHLEVEL_EMBED_SCRIPT_ID);
+
+    if (existingScript) {
+      requestIframeResize();
+      return;
+    }
 
     const script = document.createElement("script");
 
     script.id = HIGHLEVEL_EMBED_SCRIPT_ID;
     script.src = HIGHLEVEL_EMBED_SCRIPT_URL;
     script.async = true;
+    script.addEventListener("load", requestIframeResize);
 
     document.body.appendChild(script);
-  }, []);
+
+    return () => script.removeEventListener("load", requestIframeResize);
+  }, [requestIframeResize]);
 
   useEffect(() => {
-    const normalizedName = fullName.trim();
-    const normalizedEmail = email.trim();
-    const normalizedPhone = phone.trim();
+    const iframe = iframeRef.current;
+    if (!iframe) return;
 
-    if (
-      normalizedName.length < 2 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
-      normalizedPhone.replace(/\D/g, "").length < 7
-    ) {
-      return;
-    }
+    const keepScrollingOnTheParentPage = () => {
+      if (iframe.getAttribute("scrolling") !== "no") {
+        iframe.setAttribute("scrolling", "no");
+      }
 
-    const nextBookingUrl = getBookingUrl(
-      normalizedName,
-      normalizedEmail,
-      normalizedPhone,
-    );
+      if (iframe.style.overflow !== "hidden") {
+        iframe.style.overflow = "hidden";
+      }
+    };
 
-    if (nextBookingUrl === bookingUrl) return;
+    const observer = new MutationObserver(keepScrollingOnTheParentPage);
+    observer.observe(iframe, {
+      attributes: true,
+      attributeFilter: ["scrolling", "style"],
+    });
+    keepScrollingOnTheParentPage();
 
-    if (active) {
-      setStatus("loading");
-      setBookingUrl(nextBookingUrl);
-      return;
-    }
-
-    const timeout = window.setTimeout(() => {
-      setStatus("loading");
-      setBookingUrl(nextBookingUrl);
-    }, PREFILL_DELAY_MS);
-
-    return () => window.clearTimeout(timeout);
-  }, [active, bookingUrl, email, fullName, phone]);
+    return () => observer.disconnect();
+  }, [loadAttempt]);
 
   useEffect(() => {
     if (status !== "loading") return;
@@ -165,15 +172,19 @@ export function CalendlyBooking({
       )}
 
       <iframe
+        ref={iframeRef}
         key={`${bookingUrl}-${loadAttempt}`}
         id="amas-highlevel-booking-calendar"
         src={bookingUrl}
         title="Schedule a 1-on-1 call with Amas"
         loading="eager"
         scrolling="no"
-        onLoad={() => setStatus("ready")}
+        onLoad={() => {
+          setStatus("ready");
+          window.requestAnimationFrame(requestIframeResize);
+        }}
         onError={() => setStatus("error")}
-        className="block min-h-[900px] w-full rounded-2xl border-0 bg-background sm:min-h-[800px]"
+        className="block min-h-[900px] w-full overflow-hidden rounded-2xl border-0 bg-background sm:min-h-[800px]"
         allow="payment"
       />
     </div>

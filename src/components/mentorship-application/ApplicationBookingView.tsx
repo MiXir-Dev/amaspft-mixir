@@ -54,12 +54,13 @@ export function ApplicationBookingView({
 
           <div className="relative mt-7">
             <div className="rounded-2xl bg-background">
-              <CalendlyBooking
-                active={active}
-                fullName={fullName}
-                email={email}
-                phone={phone}
-              />
+              {active && (
+                <CalendlyBooking
+                  fullName={fullName}
+                  email={email}
+                  phone={phone}
+                />
+              )}
             </div>
           </div>
         </div>
