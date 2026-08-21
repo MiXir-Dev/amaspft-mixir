@@ -16,6 +16,7 @@ import payout013 from "@/assets/payouts/13_live.webp";
 import payout014 from "@/assets/payouts/14_live.webp";
 import payout015 from "@/assets/payouts/15_live.webp";
 import payout016 from "@/assets/payouts/16_live.webp";
+import payout017 from "@/assets/payouts/17_prop.webp";
 
 export const PAYOUTS: Payout[] = [
   {
@@ -127,6 +128,12 @@ export const PAYOUTS: Payout[] = [
     amount: "$2,500",
     imageSrc: payout016,
     alt: "AmasPFT Live payout certificate showing a $2,500 withdrawal",
+    live: true,
+  },  {
+    id: "payout-017",
+    amount: "$11,720",
+    imageSrc: payout017,
+    alt: "AmasPFT Live payout certificate showing a $11,720 withdrawal",
     live: true,
   },
 ];
