@@ -38,11 +38,17 @@ export function Section({
               align === "center" && "items-center text-center",
             )}
           >
-            {eyebrow && (
-              <span className="font-extrabold text-center uppercase tracking-[0.18em] text-mint text-1xl sm:text-3xl md:text-4xl leading-none">
-                {eyebrow}
-              </span>
-            )}
+            {eyebrow &&
+              (title ? (
+                <p className="font-extrabold text-center uppercase tracking-[0.18em] text-mint text-1xl sm:text-3xl md:text-4xl leading-none">
+                  {eyebrow}
+                </p>
+              ) : (
+                // Without a title, the eyebrow is the section's heading.
+                <h2 className="font-extrabold text-center uppercase tracking-[0.18em] text-mint text-1xl sm:text-3xl md:text-4xl leading-none">
+                  {eyebrow}
+                </h2>
+              ))}
             {title && (
               <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] text-balance">
                 {title}

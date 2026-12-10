@@ -88,9 +88,9 @@ export function SocialLinksSection() {
       <Waves />
 
       <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-        <span className="text-xs font-medium uppercase tracking-[0.22em] text-mint sm:text-sm">
+        <h2 className="text-xs font-medium uppercase tracking-[0.22em] text-mint sm:text-sm">
           FOLLOW THE PROCESS
-        </span>
+        </h2>
         <Dock
           iconSize={40}
           iconMagnification={60}

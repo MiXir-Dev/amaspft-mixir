@@ -13,6 +13,13 @@ export const AppRoute = {
 export const BRAND_DESCRIPTION =
   "AmasPFT is the official home of Pockets Full Trading, featuring verified futures trading payouts, monthly results, community reviews, and mentorship.";
 export const VIDEO_URL = "https://youtu.be/hLD6UW4B_Cw?si=4rIbMEsrlX9L21xf";
+// Hero video details for search engines. Update together with VIDEO_URL.
+export const VIDEO_ID = "hLD6UW4B_Cw";
+export const VIDEO_TITLE = "Why Most Traders Fail Prop Firms";
+export const VIDEO_DESCRIPTION =
+  "AmasPFT breaks down the math behind prop firm challenges: risk-to-reward, drawdown and why most traders fail them.";
+export const VIDEO_UPLOAD_DATE = "2026-11-30T11:19:47-08:00";
+export const VIDEO_DURATION = "PT33M1S";
 export const PRIMARY_CTA = "Apply for 1-on-1 Mentorship";
 // Total payouts across every firm, shown in headings.
 export const LIFETIME_PAYOUTS = "$200,000+";

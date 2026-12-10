@@ -25,10 +25,11 @@ export function HeroSection() {
               >
                 {SITE_NAME}
               </AnimatedShinyText>
-            </span>
+            </span>{" "}
+            {/* Spaces keep the words apart for search engines and screen readers. */}
             <span className="mt-2 block text-xl text-foreground/85 sm:text-3xl md:text-4xl">
               {ALTERNATE_BRAND_NAME}
-            </span>
+            </span>{" "}
             <span className="block text-foreground">Futures Trader</span>
           </h1>
         </div>

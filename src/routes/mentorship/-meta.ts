@@ -10,6 +10,11 @@ import {
   SITE_NAME,
   WEBSITE_ENTITY_ID,
   LIFETIME_PAYOUTS,
+  VIDEO_DESCRIPTION,
+  VIDEO_DURATION,
+  VIDEO_ID,
+  VIDEO_TITLE,
+  VIDEO_UPLOAD_DATE,
   TRADER_NAME,
   absoluteUrl,
 } from "@/constants/app.const";
@@ -18,14 +23,16 @@ import { PAYOUTS, payoutTitle } from "@/constants/payouts.const";
 export function getMentorshipHomeHead(canonicalPath = AppRoute.HOME) {
   return {
     meta: [
-      { title: `${SITE_NAME} | ${ALTERNATE_BRAND_NAME} Official Website` },
+      {
+        title: `${SITE_NAME}: Futures Trading Mentorship | ${ALTERNATE_BRAND_NAME}`,
+      },
       {
         name: "description",
         content: BRAND_DESCRIPTION,
       },
       {
         property: "og:title",
-        content: `${SITE_NAME} | ${ALTERNATE_BRAND_NAME}`,
+        content: `${SITE_NAME}: Futures Trading Mentorship | ${ALTERNATE_BRAND_NAME}`,
       },
       {
         property: "og:description",
@@ -38,7 +45,7 @@ export function getMentorshipHomeHead(canonicalPath = AppRoute.HOME) {
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: `${SITE_NAME} | ${ALTERNATE_BRAND_NAME}`,
+        content: `${SITE_NAME}: Futures Trading Mentorship | ${ALTERNATE_BRAND_NAME}`,
       },
       {
         name: "twitter:description",
@@ -59,6 +66,25 @@ export function getMentorshipHomeHead(canonicalPath = AppRoute.HOME) {
             { "@id": POCKETS_FULL_TRADING_ENTITY_ID },
           ],
           primaryImageOfPage: absoluteUrl(BRAND_IMAGE_PATH),
+        },
+      },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          "@id": `${absoluteUrl(canonicalPath)}#video`,
+          name: VIDEO_TITLE,
+          description: VIDEO_DESCRIPTION,
+          thumbnailUrl: [
+            `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
+            `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`,
+          ],
+          uploadDate: VIDEO_UPLOAD_DATE,
+          duration: VIDEO_DURATION,
+          embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
+          url: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
+          isPartOf: { "@id": `${absoluteUrl(canonicalPath)}#webpage` },
+          creator: { "@id": AMASPFT_ENTITY_ID },
         },
       },
       {

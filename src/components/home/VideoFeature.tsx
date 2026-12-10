@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import thumbnailImg from "@/assets/logo/thumbnail.webp";
-import { VIDEO_URL } from "@/constants/app.const";
+import { VIDEO_TITLE, VIDEO_URL } from "@/constants/app.const";
 
 type YTPlayer = { playVideo: () => void; destroy: () => void };
 type YTNamespace = {
@@ -159,7 +159,7 @@ export function VideoFeature() {
         {active && failed && (
           <iframe
             src={fallbackEmbedUrl}
-            title="AmasPFT video"
+            title={VIDEO_TITLE}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             className="absolute inset-0 h-full w-full"
@@ -174,7 +174,7 @@ export function VideoFeature() {
             onTouchStart={warmConnections}
             disabled={active}
             className="group absolute inset-0 z-10 h-full w-full cursor-pointer touch-manipulation select-none [-webkit-tap-highlight-color:transparent] overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-wait"
-            aria-label="Play AmasPFT futures trading video"
+            aria-label={`Play video: ${VIDEO_TITLE}`}
           >
             <img
               src={thumbnailImg}
