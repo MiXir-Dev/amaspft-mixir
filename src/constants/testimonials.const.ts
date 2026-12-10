@@ -23,7 +23,6 @@ import testimonial021 from "@/assets/testimonials/21_discord.webp";
 import testimonial022 from "@/assets/testimonials/22_whop.webp";
 import testimonial023 from "@/assets/testimonials/23_discord.webp";
 import testimonial024 from "@/assets/testimonials/24_discord.webp";
-import testimonial025 from "@/assets/testimonials/25_discord.webp";
 
 export const TESTIMONIALS: Testimonial[] = [
   {
@@ -168,12 +167,6 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "testimonial-024",
     source: "Discord",
     imageSrc: testimonial024,
-    alt: "AmasPFT Discord testimonial screenshot from a trading community member",
-  },
-  {
-    id: "testimonial-025",
-    source: "Discord",
-    imageSrc: testimonial025,
     alt: "AmasPFT Discord testimonial screenshot from a trading community member",
   },
 ];

@@ -190,20 +190,34 @@ export function VideoFeature() {
             <div className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/5" />
 
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-black/35 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] ring-1 ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color,color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:bg-black/50 group-hover:text-mint group-hover:ring-mint/60 group-active:scale-95 group-active:duration-100 sm:h-[88px] sm:w-[88px]">
+              <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65),inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(0,0,0,0.25),inset_0_0_18px_rgba(255,255,255,0.08)] backdrop-blur-[6px] backdrop-brightness-110 backdrop-saturate-[1.8] transition-[transform,background-color,color] duration-300 ease-out group-hover:scale-105 group-hover:bg-white/[0.12] group-hover:text-mint group-active:scale-95 group-active:duration-100 sm:h-[88px] sm:w-[88px]">
+                {/* Lit rim: bright top-left edge fading toward the bottom-right. */}
+                <span
+                  className="pointer-events-none absolute inset-0 rounded-full p-px [background:linear-gradient(135deg,rgba(255,255,255,0.75),rgba(255,255,255,0.08)_45%,rgba(255,255,255,0.05)_60%,rgba(255,255,255,0.35))] [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] transition-opacity duration-300 group-hover:opacity-0"
+                  aria-hidden="true"
+                />
+                <span
+                  className="pointer-events-none absolute inset-0 rounded-full p-px opacity-0 [background:linear-gradient(135deg,var(--mint),color-mix(in_oklab,var(--mint)_15%,transparent)_50%,color-mix(in_oklab,var(--mint)_60%,transparent))] [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                {/* Specular highlight across the top of the glass. */}
+                <span
+                  className="pointer-events-none absolute inset-x-[18%] top-[7%] h-[34%] rounded-full bg-gradient-to-b from-white/35 to-transparent blur-[1px]"
+                  aria-hidden="true"
+                />
                 <span
                   className="pointer-events-none absolute -inset-2.5 scale-90 rounded-full ring-1 ring-mint/50 opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
                 {active ? (
                   <span
-                    className="h-6 w-6 animate-spin rounded-full border-[2.5px] border-current/30 border-t-current sm:h-7 sm:w-7"
+                    className="relative h-6 w-6 animate-spin rounded-full border-[2.5px] border-current/30 border-t-current sm:h-7 sm:w-7"
                     aria-hidden="true"
                   />
                 ) : (
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-7 w-7 fill-current sm:h-9 sm:w-9"
+                    className="relative h-7 w-7 fill-current drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] sm:h-9 sm:w-9"
                     aria-hidden="true"
                   >
                     <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" />
