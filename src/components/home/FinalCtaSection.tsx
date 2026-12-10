@@ -1,5 +1,6 @@
 import lifetimeImg from "@/assets/payouts/lifetime.webp";
 import { CTAButton } from "@/components/ui/CTAButton";
+import { ShineBorder } from "@/components/ui/shine-border";
 import {
   AppRoute,
   TRADEIFY_LIFETIME_PAYOUTS,
@@ -34,6 +35,15 @@ export function FinalCtaSection() {
                 decoding="async"
                 fetchPriority="low"
                 className="absolute inset-0 h-full w-full object-contain"
+              />
+              <ShineBorder
+                borderWidth={1.5}
+                duration={12}
+                shineColor={[
+                  "var(--mint)",
+                  "color-mix(in oklab, var(--mint) 40%, transparent)",
+                ]}
+                className="z-10"
               />
             </div>
           </div>
