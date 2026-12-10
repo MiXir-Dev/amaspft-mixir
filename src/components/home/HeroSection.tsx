@@ -23,17 +23,17 @@ export function HeroSection() {
             </span>
             <span className="block text-foreground">Futures Trader</span>
           </h1>
-
-          <p className="mt-5 max-w-xl text-balance text-sm text-muted-foreground sm:mt-6 sm:text-base md:text-lg">
-            {TRADER_NAME} is the futures trader behind {ALTERNATE_BRAND_NAME}.
-            Explore verified results and apply for private 1-on-1 futures
-            trading mentorship.
-          </p>
         </div>
 
-        <div className="my-6 w-full sm:my-12">
+        <div className="mt-6 w-full sm:mt-12">
           <VideoFeature />
         </div>
+
+        <p className="mb-6 mt-6 w-full text-balance text-center text-sm text-muted-foreground sm:mb-10 sm:mt-8 sm:text-base md:text-lg">
+          {TRADER_NAME} is the futures trader behind {ALTERNATE_BRAND_NAME}.
+          Explore verified results and apply for private 1-on-1 futures trading
+          mentorship.
+        </p>
 
         <CTAButton
           to={AppRoute.MENTORSHIP_APPLY}

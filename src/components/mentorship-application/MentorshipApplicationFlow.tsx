@@ -388,7 +388,7 @@ export function MentorshipApplicationFlow() {
             </div>
           </div>
 
-          <footer className="hidden shrink-0 border-t border-white/[0.06] py-4 md:block">
+          <footer className="hidden shrink-0 py-4 md:block">
             <div className="flex items-center justify-between">
               <button
                 type="button"

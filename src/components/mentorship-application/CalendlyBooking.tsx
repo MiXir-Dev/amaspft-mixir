@@ -9,6 +9,10 @@ export const HIGHLEVEL_BOOKING_URL =
 const HIGHLEVEL_EMBED_SCRIPT_ID = "highlevel-booking-embed-script";
 const HIGHLEVEL_EMBED_SCRIPT_URL = "https://link.msgsndr.com/js/form_embed.js";
 const LOAD_TIMEOUT_MS = 20_000;
+// After the iframe loads, how long to wait for HighLevel to reveal it.
+const REVEAL_FALLBACK_MS = 8_000;
+// After the iframe loads, how long to wait for the resize script to attach.
+const RESIZER_FALLBACK_MS = 10_000;
 
 type HighLevelIframe = HTMLIFrameElement & {
   iFrameResizer?: {
@@ -58,9 +62,20 @@ export function CalendlyBooking({
     "loading",
   );
   const iframeRef = useRef<HighLevelIframe>(null);
+  // Set once the iframe's own document has loaded.
+  const loadedRef = useRef(false);
+  // When HighLevel's resize script is missing or broken, let the iframe scroll
+  // internally so no part of the calendar is ever out of reach.
+  const fallbackRef = useRef(false);
+  const syncRef = useRef<() => void>(() => {});
 
   const requestIframeResize = useCallback(() => {
     iframeRef.current?.iFrameResizer?.resize();
+  }, []);
+
+  const enableFallback = useCallback(() => {
+    fallbackRef.current = true;
+    syncRef.current();
   }, []);
 
   useEffect(() => {
@@ -76,42 +91,110 @@ export function CalendlyBooking({
     script.id = HIGHLEVEL_EMBED_SCRIPT_ID;
     script.src = HIGHLEVEL_EMBED_SCRIPT_URL;
     script.async = true;
+
+    const onError = () => {
+      // Remove it so a retry can try loading it again.
+      script.remove();
+      enableFallback();
+    };
+
     script.addEventListener("load", requestIframeResize);
+    script.addEventListener("error", onError);
 
     document.body.appendChild(script);
 
-    return () => script.removeEventListener("load", requestIframeResize);
-  }, [requestIframeResize]);
+    return () => {
+      script.removeEventListener("load", requestIframeResize);
+      script.removeEventListener("error", onError);
+    };
+  }, [enableFallback, requestIframeResize]);
 
+  // HighLevel's script hides the iframe off-screen (absolute, left -9999px)
+  // until the widget reports ready, and doesn't restore its position when it
+  // reveals it. Keep the iframe in the page flow once visible, control
+  // scrolling, and only drop the loading screen when it can really be seen.
   useEffect(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
 
-    const keepScrollingOnTheParentPage = () => {
-      if (iframe.getAttribute("scrolling") !== "no") {
-        iframe.setAttribute("scrolling", "no");
-      }
+    loadedRef.current = false;
+    fallbackRef.current = false;
 
-      if (iframe.style.overflow !== "hidden") {
-        iframe.style.overflow = "hidden";
+    const sync = () => {
+      const { style } = iframe;
+      const visible = style.visibility !== "hidden" && style.opacity !== "0";
+
+      if (visible && style.position === "absolute") style.position = "";
+      if (visible && style.left === "-9999px") style.left = "";
+
+      const scrolling = fallbackRef.current ? "auto" : "no";
+      const overflow = fallbackRef.current ? "auto" : "hidden";
+      if (iframe.getAttribute("scrolling") !== scrolling) {
+        iframe.setAttribute("scrolling", scrolling);
       }
+      if (style.overflow !== overflow) style.overflow = overflow;
+
+      if (loadedRef.current && visible) setStatus("ready");
     };
 
-    const observer = new MutationObserver(keepScrollingOnTheParentPage);
+    syncRef.current = sync;
+
+    const observer = new MutationObserver(sync);
     observer.observe(iframe, {
       attributes: true,
       attributeFilter: ["scrolling", "style"],
     });
-    keepScrollingOnTheParentPage();
+    sync();
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      syncRef.current = () => {};
+    };
   }, [loadAttempt]);
+
+  const fallbackTimersRef = useRef<number[]>([]);
+
+  const clearFallbackTimers = useCallback(() => {
+    fallbackTimersRef.current.forEach((t) => window.clearTimeout(t));
+    fallbackTimersRef.current = [];
+  }, []);
+
+  // Clear pending fallbacks on retry and unmount.
+  useEffect(() => clearFallbackTimers, [clearFallbackTimers, loadAttempt]);
+
+  const handleLoad = useCallback(() => {
+    loadedRef.current = true;
+    syncRef.current();
+    window.requestAnimationFrame(requestIframeResize);
+
+    clearFallbackTimers();
+    fallbackTimersRef.current = [
+      // If the widget never reveals itself, show it anyway with internal
+      // scrolling.
+      window.setTimeout(() => {
+        const style = iframeRef.current?.style;
+        if (style && (style.visibility === "hidden" || style.opacity === "0")) {
+          style.opacity = "1";
+          style.visibility = "visible";
+          style.pointerEvents = "auto";
+          enableFallback();
+        }
+      }, REVEAL_FALLBACK_MS),
+      // If it's visible but the resize script never attached, switch to
+      // internal scrolling so the bottom can't be cut off.
+      window.setTimeout(() => {
+        if (!iframeRef.current?.iFrameResizer) enableFallback();
+      }, RESIZER_FALLBACK_MS),
+    ];
+  }, [clearFallbackTimers, enableFallback, requestIframeResize]);
 
   useEffect(() => {
     if (status !== "loading") return;
 
+    // Only fail if the iframe itself never loaded; once it has, the reveal
+    // fallback above guarantees it becomes visible.
     const timeout = window.setTimeout(() => {
-      setStatus("error");
+      if (!loadedRef.current) setStatus("error");
     }, LOAD_TIMEOUT_MS);
 
     return () => window.clearTimeout(timeout);
@@ -179,12 +262,9 @@ export function CalendlyBooking({
         title="Schedule a 1-on-1 call with Amas"
         loading="eager"
         scrolling="no"
-        onLoad={() => {
-          setStatus("ready");
-          window.requestAnimationFrame(requestIframeResize);
-        }}
+        onLoad={handleLoad}
         onError={() => setStatus("error")}
-        className="block min-h-[900px] w-full overflow-hidden rounded-2xl border-0 bg-background sm:min-h-[800px]"
+        className="block h-[900px] w-full overflow-hidden rounded-2xl border-0 bg-background sm:h-[720px]"
         allow="payment"
       />
     </div>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 
 import { AppRoute, PRIMARY_CTA } from "@/constants/app.const";
 
@@ -45,11 +46,16 @@ export function MentorshipOfferSection() {
             to={AppRoute.MENTORSHIP_APPLY}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center bg-mint px-5 py-6 text-center text-primary-foreground transition-colors duration-200 hover:bg-mint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:px-10 sm:py-7"
+            className="group flex items-center justify-center gap-2 bg-mint px-5 py-6 text-center text-primary-foreground transition-colors duration-200 hover:bg-mint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:px-10 sm:py-7"
           >
             <span className="text-lg font-semibold tracking-tight sm:text-xl">
               {PRIMARY_CTA}
             </span>
+            <ArrowUpRight
+              className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none sm:h-6 sm:w-6"
+              strokeWidth={2.25}
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

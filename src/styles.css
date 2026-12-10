@@ -184,6 +184,20 @@
   border: 1px solid color-mix(in oklab, white 7%, transparent);
 }
 
+@keyframes wave-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@utility animate-wave-drift {
+  animation: wave-drift 30s linear infinite;
+  will-change: transform;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -230,6 +244,10 @@
   }
 
   .animate-marquee {
+    animation: none !important;
+  }
+
+  .animate-wave-drift {
     animation: none !important;
   }
 

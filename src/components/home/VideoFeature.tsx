@@ -148,7 +148,7 @@ export function VideoFeature() {
 
   return (
     <div id="watch" className="relative -mx-2 sm:mx-0">
-      <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-surface-1 shadow-[0_24px_80px_-48px_rgba(193,225,194,0.35)] sm:rounded-3xl">
+      <div className="group/video relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-surface-1 shadow-[0_24px_80px_-48px_rgba(193,225,194,0.35)] sm:rounded-3xl transition-[border-color,box-shadow] duration-500 ease-out hover:border-mint/60 hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--mint)_45%,transparent),0_30px_90px_-30px_color-mix(in_oklab,var(--mint)_55%,transparent)] motion-reduce:transition-none">
         {active && !failed && (
           <div
             ref={mountRef}
@@ -184,26 +184,26 @@ export function VideoFeature() {
               decoding="async"
               loading="eager"
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+              className="absolute inset-0 h-full w-full object-cover"
             />
 
-            <div className="absolute inset-0 bg-black/10 transition duration-300 group-hover:bg-transparent" />
+            <div className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/5" />
 
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-white shadow-[0_10px_40px_-6px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.35),inset_0_0_0_1px_rgba(255,255,255,0.18)] backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.08] group-hover:bg-white/25 group-active:scale-[0.88] group-active:bg-white/30 group-active:duration-100 sm:h-20 sm:w-20">
+              <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-black/35 text-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] ring-1 ring-white/30 backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color,color,box-shadow] duration-300 ease-out group-hover:scale-105 group-hover:bg-black/50 group-hover:text-mint group-hover:ring-mint/60 group-active:scale-95 group-active:duration-100 sm:h-[88px] sm:w-[88px]">
                 <span
-                  className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/25 via-transparent to-transparent"
+                  className="pointer-events-none absolute -inset-2.5 scale-90 rounded-full ring-1 ring-mint/50 opacity-0 transition-[opacity,transform] duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
                 {active ? (
                   <span
-                    className="relative h-6 w-6 animate-spin rounded-full border-[2.5px] border-white/30 border-t-white sm:h-7 sm:w-7"
+                    className="h-6 w-6 animate-spin rounded-full border-[2.5px] border-current/30 border-t-current sm:h-7 sm:w-7"
                     aria-hidden="true"
                   />
                 ) : (
                   <svg
                     viewBox="0 0 24 24"
-                    className="relative h-7 w-7 translate-x-[2px] fill-current drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] sm:h-8 sm:w-8"
+                    className="h-7 w-7 fill-current sm:h-9 sm:w-9"
                     aria-hidden="true"
                   >
                     <path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z" />

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { AppRoute } from "@/constants/app.const";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
@@ -19,7 +20,7 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-tight transition-all duration-200 select-none whitespace-nowrap";
+  "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-tight transition-all duration-200 select-none whitespace-nowrap";
 
 const styles: Record<Variant, string> = {
   primary:
@@ -52,6 +53,13 @@ export function CTAButton({
         aria-label={ariaLabel}
       >
         {children}
+        {opensApplicationInNewTab && (
+          <ArrowUpRight
+            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+            strokeWidth={2.25}
+            aria-hidden="true"
+          />
+        )}
       </Link>
     );
   }
