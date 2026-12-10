@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
+import { ShineBorder } from "@/components/ui/shine-border";
 import { AppRoute, PRIMARY_CTA } from "@/constants/app.const";
 
 const BENEFITS = [
@@ -19,7 +20,16 @@ export function MentorshipOfferSection() {
       aria-labelledby="mentorship-heading"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-surface-1">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface-1">
+          <ShineBorder
+            borderWidth={1.5}
+            duration={12}
+            shineColor={[
+              "var(--mint)",
+              "color-mix(in oklab, var(--mint) 40%, transparent)",
+            ]}
+            className="z-10"
+          />
           <div className="px-5 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10">
             <h2
               id="mentorship-heading"
@@ -28,13 +38,16 @@ export function MentorshipOfferSection() {
               Private 1-on-1 futures trading mentorship
             </h2>
 
-            <dl className="mt-8 grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-4 sm:mt-10 sm:grid-cols-[9rem_1fr] sm:gap-y-5">
+            <dl className="mt-8 flex flex-col gap-5 sm:mt-10 sm:gap-5">
               {BENEFITS.map(({ when, what }) => (
-                <div key={what} className="contents">
-                  <dt className="text-sm font-semibold text-mint sm:text-base">
+                <div
+                  key={what}
+                  className="flex flex-col gap-0.5 sm:grid sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-x-4"
+                >
+                  <dt className="text-xs font-semibold text-mint sm:text-base">
                     {when}
                   </dt>
-                  <dd className="text-base font-medium text-foreground sm:text-xl">
+                  <dd className="text-lg font-medium leading-snug text-foreground sm:text-xl">
                     {what}
                   </dd>
                 </div>

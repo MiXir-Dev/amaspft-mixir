@@ -184,6 +184,23 @@
   border: 1px solid color-mix(in oklab, white 7%, transparent);
 }
 
+/* Magic UI Shine Border animation */
+@keyframes shine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
+}
+
+@utility animate-shine {
+  animation: shine var(--duration) infinite linear;
+}
+
 @keyframes wave-drift {
   from {
     transform: translate3d(0, 0, 0);
