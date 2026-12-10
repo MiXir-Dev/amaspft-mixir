@@ -18,7 +18,7 @@ const WAVES = [
 function Waves() {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-0 h-40 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] sm:h-48"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-44 overflow-hidden [mask-image:linear-gradient(to_top,transparent,black_40%)] sm:h-52"
       aria-hidden="true"
     >
       {WAVES.map((wave, i) => (
@@ -59,7 +59,7 @@ export function SocialLinksSection() {
   };
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-40 sm:pb-24 sm:pt-48">
+    <section className="relative overflow-hidden pb-44 pt-12 sm:pb-52 sm:pt-16">
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(60%_70%_at_50%_100%,color-mix(in_oklab,var(--mint)_16%,transparent),transparent_70%)] [mask-image:linear-gradient(to_top,transparent,black_30%)]"
         aria-hidden="true"
