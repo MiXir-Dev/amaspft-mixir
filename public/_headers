@@ -1,0 +1,5 @@
+# Built JS, CSS, fonts and images get a content hash in their file name, so a
+# new build always produces new URLs. Cache them for a year in browsers and
+# on Netlify's CDN; repeat visits then load them without any network request.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

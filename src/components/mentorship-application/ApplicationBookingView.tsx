@@ -1,5 +1,5 @@
 import { BrandLogo } from "@/components/BrandLogo";
-import { CalendlyBooking } from "@/components/mentorship-application/CalendlyBooking";
+import { HighLevelBooking } from "@/components/mentorship-application/HighLevelBooking";
 import { cn } from "@/lib/utils";
 
 export function ApplicationBookingView({
@@ -55,7 +55,7 @@ export function ApplicationBookingView({
           <div className="relative mt-7">
             <div className="rounded-2xl bg-background">
               {active && (
-                <CalendlyBooking
+                <HighLevelBooking
                   fullName={fullName}
                   email={email}
                   phone={phone}

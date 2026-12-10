@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { thumbnailFor } from "@/lib/thumbnails";
 import { tiltGlowPillClass } from "@/components/ui/TiltFrame";
 
 type Props = {
@@ -38,7 +39,7 @@ export function ProofCard({
       )}
     >
       <img
-        src={stableImageSrc}
+        src={thumbnailFor(stableImageSrc)}
         alt={alt}
         loading="lazy"
         decoding="async"

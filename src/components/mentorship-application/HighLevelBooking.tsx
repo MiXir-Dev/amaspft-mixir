@@ -45,7 +45,7 @@ function getBookingUrl(fullName = "", email = "", phone = "") {
   return url.toString();
 }
 
-export function CalendlyBooking({
+export function HighLevelBooking({
   fullName,
   email,
   phone,
