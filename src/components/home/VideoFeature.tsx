@@ -190,10 +190,10 @@ export function VideoFeature() {
             <div className="absolute inset-0 bg-black/15 transition-colors duration-300 group-hover:bg-black/5" />
 
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white/[0.08] text-white shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65),inset_0_1.5px_1px_rgba(255,255,255,0.55),inset_0_-1.5px_2px_rgba(0,0,0,0.25),inset_0_0_18px_rgba(255,255,255,0.08)] backdrop-blur-[6px] backdrop-brightness-110 backdrop-saturate-[1.8] transition-[transform,background-color,color] duration-300 ease-out group-hover:scale-105 group-hover:bg-white/[0.12] group-hover:text-mint group-active:scale-95 group-active:duration-100 sm:h-[88px] sm:w-[88px]">
+              <span className="relative flex h-[72px] w-[72px] items-center justify-center rounded-full bg-mint/[0.12] text-mint shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65),0_0_30px_-8px_color-mix(in_oklab,var(--mint)_45%,transparent),inset_0_1.5px_1px_color-mix(in_oklab,var(--mint)_70%,white),inset_0_-1.5px_2px_rgba(0,0,0,0.25),inset_0_0_18px_color-mix(in_oklab,var(--mint)_18%,transparent)] backdrop-blur-[6px] backdrop-brightness-110 backdrop-saturate-[1.8] transition-[transform,background-color,color] duration-300 ease-out group-hover:scale-105 group-hover:bg-mint/[0.2] group-hover:text-white group-active:scale-95 group-active:duration-100 sm:h-[88px] sm:w-[88px]">
                 {/* Lit rim: bright top-left edge fading toward the bottom-right. */}
                 <span
-                  className="pointer-events-none absolute inset-0 rounded-full p-px [background:linear-gradient(135deg,rgba(255,255,255,0.75),rgba(255,255,255,0.08)_45%,rgba(255,255,255,0.05)_60%,rgba(255,255,255,0.35))] [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] transition-opacity duration-300 group-hover:opacity-0"
+                  className="pointer-events-none absolute inset-0 rounded-full p-px [background:linear-gradient(135deg,color-mix(in_oklab,var(--mint)_80%,white),color-mix(in_oklab,var(--mint)_12%,transparent)_45%,color-mix(in_oklab,var(--mint)_6%,transparent)_60%,color-mix(in_oklab,var(--mint)_50%,transparent))] [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] transition-opacity duration-300 group-hover:opacity-0"
                   aria-hidden="true"
                 />
                 <span
@@ -202,7 +202,7 @@ export function VideoFeature() {
                 />
                 {/* Specular highlight across the top of the glass. */}
                 <span
-                  className="pointer-events-none absolute inset-x-[18%] top-[7%] h-[34%] rounded-full bg-gradient-to-b from-white/35 to-transparent blur-[1px]"
+                  className="pointer-events-none absolute inset-x-[18%] top-[7%] h-[34%] rounded-full bg-gradient-to-b from-[color-mix(in_oklab,var(--mint)_45%,rgba(255,255,255,0.35))] to-transparent blur-[1px]"
                   aria-hidden="true"
                 />
                 <span
