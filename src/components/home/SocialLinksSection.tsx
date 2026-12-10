@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+
+import { Dock, DockIcon } from "@/components/ui/dock";
 import { SOCIAL_LINKS } from "@/constants/social-links.const";
 
 // One wave period is 1440 units; the path holds two so it can loop seamlessly
@@ -49,7 +52,25 @@ function Waves() {
   );
 }
 
+// Magnification follows the mouse, so only enable it for a real hover pointer.
+// Touch screens never fire "mouse leave", which would leave icons enlarged.
+function useCanHover() {
+  const [canHover, setCanHover] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setCanHover(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return canHover;
+}
+
 export function SocialLinksSection() {
+  const canHover = useCanHover();
+
   const getAriaLabel = (label: string) => {
     if (label === "Discord") {
       return "Join AmasPFT on Discord";
@@ -70,24 +91,35 @@ export function SocialLinksSection() {
         <span className="text-xs font-medium uppercase tracking-[0.22em] text-mint sm:text-sm">
           FOLLOW THE PROCESS
         </span>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Dock
+          iconSize={40}
+          iconMagnification={60}
+          iconDistance={140}
+          disableMagnification={!canHover}
+          className="mt-12 h-[56px] max-w-full gap-1.5 px-1.5 sm:gap-2 sm:px-2 border-mint/20 bg-white/[0.04] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)]"
+        >
           {SOCIAL_LINKS.map((s) => {
             const Icon = s.icon;
             return (
-              <a
+              <DockIcon
                 key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={getAriaLabel(s.label)}
-                className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-background/60 text-sm text-muted-foreground backdrop-blur-sm transition-[color,border-color,box-shadow] duration-300 hover:border-mint/50 hover:text-mint hover:shadow-[0_0_24px_-6px_color-mix(in_oklab,var(--mint)_60%,transparent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-mint sm:w-auto sm:px-5 sm:py-2.5"
+                className="group relative bg-white/[0.03] text-muted-foreground transition-[color,background-color,box-shadow] duration-300 hover:bg-mint/[0.12] hover:text-mint hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--mint)_45%,transparent),0_0_28px_-4px_color-mix(in_oklab,var(--mint)_60%,transparent)] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-mint"
               >
-                <Icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{s.label}</span>
-              </a>
+                <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-background/90 px-2.5 py-1 text-xs text-foreground/80 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                  {s.label}
+                </span>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={getAriaLabel(s.label)}
+                  className="absolute inset-0 rounded-full focus:outline-none"
+                />
+                <Icon className="size-[72%]" aria-hidden="true" />
+              </DockIcon>
             );
           })}
-        </div>
+        </Dock>
       </div>
     </section>
   );

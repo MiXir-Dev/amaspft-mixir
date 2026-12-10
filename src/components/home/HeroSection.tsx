@@ -1,3 +1,4 @@
+import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { VideoFeature } from "./VideoFeature";
 import {
@@ -17,7 +18,14 @@ export function HeroSection() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="flex max-w-4xl flex-col items-center text-center">
           <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="block text-mint">{SITE_NAME}</span>
+            <span className="block">
+              <AnimatedShinyText
+                shimmerWidth={220}
+                className="mx-0 inline-block max-w-none text-mint/90 via-white"
+              >
+                {SITE_NAME}
+              </AnimatedShinyText>
+            </span>
             <span className="mt-2 block text-xl text-foreground/85 sm:text-3xl md:text-4xl">
               {ALTERNATE_BRAND_NAME}
             </span>
