@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { InteractiveMediaRail } from "@/components/ui/InteractiveMediaRail";
+import {
+  TiltFrame,
+  tiltGlowCardClass,
+  tiltGlowPillClass,
+  tiltRailItemClass,
+} from "@/components/ui/TiltFrame";
+import { cn } from "@/lib/utils";
 import { TESTIMONIALS } from "@/constants/testimonials.const";
 import { WHOP_RATING, WHOP_REVIEW_COUNT } from "@/constants/app.const";
 import { useInitializedShuffle } from "@/hooks/use-initialized-shuffle";
@@ -195,26 +202,38 @@ export function TestimonialsSection() {
       <InteractiveMediaRail
         items={testimonials}
         speed={0.9}
-        itemClassName="w-[280px] sm:w-[360px] lg:w-[420px]"
+        itemClassName={`w-[280px] sm:w-[360px] lg:w-[420px] ${tiltRailItemClass}`}
         getImageSrc={(t) => t.imageSrc}
         getImageAlt={(t) => t.alt}
-        renderItem={(t) => (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-1">
-            <img
-              src={t.imageSrc}
-              alt={t.alt}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+        renderItem={(t, i) => (
+          <TiltFrame index={i}>
+            <div
+              className={cn(
+                "relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-1",
+                tiltGlowCardClass,
+              )}
+            >
+              <img
+                src={t.imageSrc}
+                alt={t.alt}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
 
-            <span className="absolute right-3 top-3 rounded-full border border-mint/30 bg-black/50 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-mint backdrop-blur-sm">
-              {t.source}
-            </span>
-          </div>
+              <span
+                className={cn(
+                  "absolute right-3 top-3 rounded-full border border-mint/30 bg-black/50 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-mint backdrop-blur-sm",
+                  tiltGlowPillClass,
+                )}
+              >
+                {t.source}
+              </span>
+            </div>
+          </TiltFrame>
         )}
       />
     </Section>

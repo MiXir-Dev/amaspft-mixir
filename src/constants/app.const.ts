@@ -12,9 +12,12 @@ export const AppRoute = {
 } as const;
 export const BRAND_DESCRIPTION =
   "AmasPFT is the official home of Pockets Full Trading, featuring verified futures trading payouts, monthly results, community reviews, and mentorship.";
-export const VIDEO_URL = "https://youtu.be/KWR9Bc0bs0Y?si=jS8B6XE9wKiJCmLK";
+export const VIDEO_URL = "https://youtu.be/hLD6UW4B_Cw?si=4rIbMEsrlX9L21xf";
 export const PRIMARY_CTA = "Apply for 1-on-1 Mentorship";
-export const LIFETIME_PAYOUTS = "$104,165";
+// Total payouts across every firm, shown in headings.
+export const LIFETIME_PAYOUTS = "$200,000+";
+// Tradeify only: the figure printed on the lifetime certificate image.
+export const TRADEIFY_LIFETIME_PAYOUTS = "$116,368";
 export const WHOP_RATING = "4.83";
 export const WHOP_REVIEW_COUNT = 127;
 export const BRAND_IMAGE_PATH = "/amaspft-profile-ig.webp";

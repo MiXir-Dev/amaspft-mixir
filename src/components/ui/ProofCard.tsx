@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { tiltGlowPillClass } from "@/components/ui/TiltFrame";
 
 type Props = {
   imageSrc: string;
@@ -10,6 +11,8 @@ type Props = {
   bottomRight?: string;
   className?: string;
   aspect?: "portrait" | "landscape";
+  /** "soft" keeps the image clear and only darkens the bottom edge. */
+  shade?: "strong" | "soft";
 };
 
 export function ProofCard({
@@ -22,6 +25,7 @@ export function ProofCard({
   bottomRight,
   className,
   aspect = "portrait",
+  shade = "strong",
 }: Props) {
   const stableImageSrc = imageSrc.replace(/\?t=\d+$/, "");
 
@@ -41,7 +45,14 @@ export function ProofCard({
         fetchPriority="low"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/40" />
+      <div
+        className={cn(
+          "absolute inset-0",
+          shade === "soft"
+            ? "bg-gradient-to-t from-black/45 via-transparent to-transparent"
+            : "bg-gradient-to-t from-black/85 via-black/30 to-black/40",
+        )}
+      />
       {topLeft && (
         <span
           className={cn(
@@ -53,7 +64,12 @@ export function ProofCard({
         </span>
       )}
       {topRight && (
-        <span className="absolute top-4 right-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 border border-white/10 rounded-full px-2 py-1 bg-black/40 backdrop-blur-sm">
+        <span
+          className={cn(
+            "absolute top-4 right-4 rounded-full border border-white/10 bg-black/40 px-2 py-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 backdrop-blur-sm",
+            tiltGlowPillClass,
+          )}
+        >
           {topRight}
         </span>
       )}

@@ -1,9 +1,9 @@
-import { LIFETIME_PAYOUTS, TRADER_NAME } from "@/constants/app.const";
+import { TRADEIFY_LIFETIME_PAYOUTS, TRADER_NAME } from "@/constants/app.const";
 import { LightboxImage } from "@/components/ui/LightboxImage";
 import lifetimeImg from "@/assets/payouts/lifetime.webp";
 
 export function LifetimePayoutCard() {
-  const alt = `AmasPFT lifetime payout proof screenshot showing more than ${LIFETIME_PAYOUTS} in withdrawals`;
+  const alt = `AmasPFT Tradeify lifetime payout certificate showing more than ${TRADEIFY_LIFETIME_PAYOUTS} in withdrawals`;
 
   return (
     <section className="relative py-20 sm:py-28">
@@ -16,7 +16,7 @@ export function LifetimePayoutCard() {
                 Lifetime Payouts
               </span>
               <div className="mt-4 text-6xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-mint leading-none">
-                {LIFETIME_PAYOUTS}
+                {TRADEIFY_LIFETIME_PAYOUTS}
               </div>
               <p className="mt-6 max-w-md text-sm sm:text-base text-muted-foreground">
                 Verified payout proof from {TRADER_NAME}. Withdrawn, settled, on
@@ -28,10 +28,12 @@ export function LifetimePayoutCard() {
               alt={alt}
               className="relative overflow-hidden rounded-2xl"
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-2 sm:aspect-[1024/663]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-2 sm:aspect-[1048/717]">
                 <img
                   src={lifetimeImg}
                   alt={alt}
+                  width={1048}
+                  height={717}
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"

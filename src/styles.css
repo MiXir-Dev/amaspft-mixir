@@ -238,3 +238,45 @@
     display: none;
   }
 }
+
+/* Image viewer (yet-another-react-lightbox) */
+.amaspft-lightbox {
+  --yarl__color_backdrop: color-mix(
+    in oklab,
+    var(--background) 88%,
+    transparent
+  );
+  --yarl__slide_title_color: var(--foreground);
+  --yarl__counter_filter: none;
+  --yarl__button_filter: none;
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.amaspft-lightbox .yarl__slide_image {
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--mint) 35%, transparent),
+    0 40px 120px -30px color-mix(in oklab, var(--mint) 35%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+
+.amaspft-lightbox .yarl__button {
+  color: rgb(255 255 255 / 0.6);
+  transition: color 200ms;
+}
+
+.amaspft-lightbox .yarl__button:hover:not(:disabled) {
+  color: var(--mint);
+}
+
+.amaspft-lightbox .yarl__button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+.amaspft-lightbox .yarl__counter {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.5);
+}

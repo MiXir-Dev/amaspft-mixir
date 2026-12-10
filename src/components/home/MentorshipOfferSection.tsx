@@ -1,18 +1,13 @@
-import { Check } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-import { CTAButton } from "@/components/ui/CTAButton";
-import {
-  ALTERNATE_BRAND_NAME,
-  AppRoute,
-  PRIMARY_CTA,
-} from "@/constants/app.const";
+import { AppRoute, PRIMARY_CTA } from "@/constants/app.const";
 
-const MENTORSHIP_BENEFITS = [
-  "5 private live trading sessions every week",
-  "Daily charting classes",
-  "Sunday backtesting sessions",
-  "100+ hours of trading education",
-  "24/7 support",
+const BENEFITS = [
+  { when: "5× a week", what: "Private live trading sessions" },
+  { when: "Every day", what: "Charting classes" },
+  { when: "Sundays", what: "Backtesting sessions" },
+  { when: "100+ hours", what: "Trading education" },
+  { when: "24/7", what: "Support whenever you need it" },
 ] as const;
 
 export function MentorshipOfferSection() {
@@ -22,58 +17,40 @@ export function MentorshipOfferSection() {
       className="pb-20 sm:pb-28"
       aria-labelledby="mentorship-heading"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-4 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-surface-1 p-4 py-6 sm:p-10">
-          <div
-            className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-mint/[0.07] blur-[100px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative">
-            <span className="text-xs font-medium uppercase tracking-[0.22em] text-mint sm:text-sm">
-              {ALTERNATE_BRAND_NAME} Mentorship
-            </span>
-
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-3xl border border-white/10 bg-surface-1">
+          <div className="px-5 pb-8 pt-8 sm:px-10 sm:pb-10 sm:pt-10">
             <h2
               id="mentorship-heading"
-              className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+              className="max-w-xl text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-[2.75rem]"
             >
-              Private 1-on-1 Futures Trading Mentorship
+              Private 1-on-1 futures trading mentorship
             </h2>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {MENTORSHIP_BENEFITS.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-center gap-3 text-sm font-medium text-foreground sm:text-base"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">
-                    <Check
-                      className="h-3.5 w-3.5"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                  </span>
-
-                  <span>{benefit}</span>
-                </li>
+            <dl className="mt-8 grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-4 sm:mt-10 sm:grid-cols-[9rem_1fr] sm:gap-y-5">
+              {BENEFITS.map(({ when, what }) => (
+                <div key={what} className="contents">
+                  <dt className="text-sm font-semibold text-mint sm:text-base">
+                    {when}
+                  </dt>
+                  <dd className="text-base font-medium text-foreground sm:text-xl">
+                    {what}
+                  </dd>
+                </div>
               ))}
-            </ul>
-
-            <div className="mt-4 pt-6">
-              <CTAButton
-                to={AppRoute.MENTORSHIP_APPLY}
-                className="w-full"
-                aria-label="Apply for 1-on-1 Mentorship"
-              >
-                {PRIMARY_CTA}
-              </CTAButton>
-
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Paid mentorship · Application required
-              </p>
-            </div>
+            </dl>
           </div>
+
+          <Link
+            to={AppRoute.MENTORSHIP_APPLY}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center bg-mint px-5 py-6 text-center text-primary-foreground transition-colors duration-200 hover:bg-mint-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:px-10 sm:py-7"
+          >
+            <span className="text-lg font-semibold tracking-tight sm:text-xl">
+              {PRIMARY_CTA}
+            </span>
+          </Link>
         </div>
       </div>
     </section>

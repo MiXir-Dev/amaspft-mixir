@@ -17,6 +17,7 @@ import payout014 from "@/assets/payouts/14_live.webp";
 import payout015 from "@/assets/payouts/15_live.webp";
 import payout016 from "@/assets/payouts/16_live.webp";
 import payout017 from "@/assets/payouts/17_prop.webp";
+import payout018 from "@/assets/payouts/18_live.webp";
 
 export const PAYOUTS: Payout[] = [
   {
@@ -129,11 +130,24 @@ export const PAYOUTS: Payout[] = [
     imageSrc: payout016,
     alt: "AmasPFT Live payout certificate showing a $2,500 withdrawal",
     live: true,
-  },  {
+  },
+  {
     id: "payout-017",
     amount: "$11,720",
     imageSrc: payout017,
     alt: "AmasPFT Live payout certificate showing a $11,720 withdrawal",
     live: true,
   },
+  {
+    id: "payout-018",
+    amount: "$10,646",
+    imageSrc: payout018,
+    alt: "AmasPFT Live payout certificate showing a $10,646 withdrawal",
+    live: true,
+  },
 ];
+
+/** Short human-readable name for a payout, used in captions and structured data. */
+export function payoutTitle(payout: Payout) {
+  return `${payout.amount} ${payout.live ? "live" : "prop firm"} payout certificate`;
+}

@@ -97,6 +97,10 @@ export const Route = createRootRoute({
       { name: "author", content: TRADER_NAME },
       { name: "application-name", content: SITE_NAME },
       { name: "theme-color", content: "#050505" },
+      { name: "color-scheme", content: "dark" },
+      // The site is dark already; stop the Dark Reader extension from rewriting
+      // inline SVG styles, which causes React hydration mismatches.
+      { name: "darkreader-lock" },
       {
         property: "og:title",
         content: `${SITE_NAME} | ${ALTERNATE_BRAND_NAME}`,

@@ -111,6 +111,9 @@ export function InteractiveMediaRail<T>({
             index={lightboxIndex}
             slides={slides}
             controller={{ closeOnBackdropClick: true }}
+            styles={
+              renderViewerFooter ? { slide: { paddingBottom: 64 } } : undefined
+            }
             render={
               renderViewerFooter
                 ? {
@@ -122,7 +125,7 @@ export function InteractiveMediaRail<T>({
                       if (itemIndex < 0) return null;
 
                       return (
-                        <footer className="absolute inset-x-0 bottom-0 z-10 flex w-full flex-col gap-2 border-t border-white/10 bg-black/85 px-5 py-4 text-left backdrop-blur-sm">
+                        <footer className="absolute inset-x-0 bottom-6 z-10 mx-auto w-[min(92vw,640px)] text-center text-sm text-white/60">
                           {renderViewerFooter(items[itemIndex])}
                         </footer>
                       );

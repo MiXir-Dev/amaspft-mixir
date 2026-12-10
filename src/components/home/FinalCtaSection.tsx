@@ -1,6 +1,10 @@
 import lifetimeImg from "@/assets/payouts/lifetime.webp";
 import { CTAButton } from "@/components/ui/CTAButton";
-import { AppRoute, LIFETIME_PAYOUTS, PRIMARY_CTA } from "@/constants/app.const";
+import {
+  AppRoute,
+  TRADEIFY_LIFETIME_PAYOUTS,
+  PRIMARY_CTA,
+} from "@/constants/app.const";
 
 export function FinalCtaSection() {
   return (
@@ -17,13 +21,15 @@ export function FinalCtaSection() {
             Join the <span className="text-mint">1%</span>.{" "}
           </h2>
 
-          <div className="relative mt-10 w-full">
-            <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-mint/[0.06] blur-2xl" />
+          <div className="group relative mt-10 w-full">
+            <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-mint/[0.06] blur-2xl transition-all duration-500 ease-out group-hover:-inset-8 group-hover:bg-mint/25 motion-reduce:transition-none" />
 
-            <div className="mint-glow relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-1 sm:aspect-[1024/663]">
+            <div className="mint-glow relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-surface-1 transition-[box-shadow,border-color] duration-500 ease-out group-hover:border-mint/40 group-hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--mint)_55%,transparent),0_20px_80px_-10px_color-mix(in_oklab,var(--mint)_55%,transparent)] motion-reduce:transition-none sm:aspect-[1048/717]">
               <img
                 src={lifetimeImg}
-                alt={`AmasPFT lifetime payout proof screenshot showing more than ${LIFETIME_PAYOUTS} in withdrawals`}
+                alt={`AmasPFT Tradeify lifetime payout certificate showing more than ${TRADEIFY_LIFETIME_PAYOUTS} in withdrawals`}
+                width={1048}
+                height={717}
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"

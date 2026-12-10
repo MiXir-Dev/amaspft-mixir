@@ -9,8 +9,11 @@ import {
   POCKETS_FULL_TRADING_ENTITY_ID,
   SITE_NAME,
   WEBSITE_ENTITY_ID,
+  LIFETIME_PAYOUTS,
+  TRADER_NAME,
   absoluteUrl,
 } from "@/constants/app.const";
+import { PAYOUTS, payoutTitle } from "@/constants/payouts.const";
 
 export function getMentorshipHomeHead(canonicalPath = AppRoute.HOME) {
   return {
@@ -56,6 +59,26 @@ export function getMentorshipHomeHead(canonicalPath = AppRoute.HOME) {
             { "@id": POCKETS_FULL_TRADING_ENTITY_ID },
           ],
           primaryImageOfPage: absoluteUrl(BRAND_IMAGE_PATH),
+        },
+      },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "ImageGallery",
+          "@id": `${absoluteUrl(canonicalPath)}#payouts`,
+          name: `${SITE_NAME} payout certificates`,
+          description: `Verified futures trading payout certificates from ${TRADER_NAME}, ${LIFETIME_PAYOUTS} in total payouts.`,
+          url: `${absoluteUrl(canonicalPath)}#payouts`,
+          isPartOf: { "@id": `${absoluteUrl(canonicalPath)}#webpage` },
+          about: { "@id": AMASPFT_ENTITY_ID },
+          associatedMedia: PAYOUTS.map((payout) => ({
+            "@type": "ImageObject",
+            contentUrl: absoluteUrl(payout.imageSrc),
+            name: payoutTitle(payout),
+            caption: payout.alt,
+            encodingFormat: "image/webp",
+            creator: { "@id": AMASPFT_ENTITY_ID },
+          })),
         },
       },
     ],
